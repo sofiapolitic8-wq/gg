@@ -1,0 +1,37 @@
+name: Downloads
+
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: downloads
+  cancel-in-progress: false
+
+jobs:
+  counter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update the download count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          history=$(grep -oP 'var historyCount = \K[0-9]+' docs/assets/js/main.js)
+          api=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --paginate --jq '.[].assets[].download_count' | awk '{s += $1} END {print s + 0}')
+          k=$(( (history + api) / 1000 ))
+          echo "History ${history} + releases ${api} = ${k}k"
+          sed -i -E "s|(<dd id=\"download-count\">)\+[0-9]+k(</dd>)|\1+${k}k\2|" docs/index.html
+          if git diff --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Downloads +${k}k"
+          git push

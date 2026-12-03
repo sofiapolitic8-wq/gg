@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XLV - mirror and control your Android phone</title>
+  <meta name="description" content="A dark, minimal Windows front-end for scrcpy and adb.">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root{--bg:#0b0d12;--surface:#12151c;--line:#2a3040;--text:#e8eaf0;--muted:#8a92a6;--a:#7c5cff;--b:#22d3ee}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+    main{max-width:960px;margin:0 auto;padding:0 16px 64px}
+    .banner{width:100%;display:block;border-radius:0 0 16px 16px}
+    h2{margin:48px 0 12px}
+    p{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}
+    .grid li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .count{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 24px;margin:0}
+    .count dt{color:var(--muted);font-size:.85rem}
+    .count dd{margin:0;font-size:1.8rem;font-weight:700;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+    img.flow{width:100%;border-radius:12px;border:1px solid var(--line)}
+    footer{color:var(--muted);text-align:center;padding:24px 16px;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <img class="banner" src="assets/img/banner.png" alt="XLV">
+  <main>
+    <h2>What it is</h2>
+    <p>XLV is a dark, minimal Windows app that mirrors and controls an Android phone. It launches the official scrcpy and adb with the options you pick, so you never type a command.</p>
+
+    <h2>Features</h2>
+    <ul class="grid">
+      <li><strong>One-click launch</strong><br><span>Scan, select, mirror.</span></li>
+      <li><strong>Tunable stream</strong><br><span>Resolution, bitrate and FPS sliders.</span></li>
+      <li><strong>Recording</strong><br><span>Save sessions to your Videos folder.</span></li>
+      <li><strong>Wi-Fi link</strong><br><span>Switch from USB, connect or pair.</span></li>
+    </ul>
+
+    <h2>How it works</h2>
+    <img class="flow" src="assets/img/how-it-works.png" alt="Android phone to adb to scrcpy to XLV">
+
+    <h2>Downloads</h2>
+    <dl class="count"><dt>Total downloads</dt><dd id="download-count">+0k</dd></dl>
+    <p>Get the latest <code>XLV.exe</code> from the Releases tab of this repository.</p>
+  </main>
+  <footer>Made by Roshan.io. MIT licensed.</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

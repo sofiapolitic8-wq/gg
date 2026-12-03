@@ -1,0 +1,51 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Work out the version
+        shell: pwsh
+        run: |
+          $version = '0.1.0'
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish single-file XLV.exe
+        run: dotnet publish src/XLV/XLV.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:Version=${{ env.VERSION }} -o publish
+
+      - name: Check the exe
+        shell: pwsh
+        run: |
+          $exe = Get-Item publish/XLV.exe
+          "{0:N1} MB" -f ($exe.Length / 1MB)
+          if ($exe.Length -lt 20MB) { throw 'XLV.exe is too small: the scrcpy bundle was not embedded.' }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XLV
+          path: publish/XLV.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/XLV.exe
+          generate_release_notes: true

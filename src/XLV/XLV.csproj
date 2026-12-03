@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>XLV</AssemblyName>
+    <AssemblyTitle>XLV</AssemblyTitle>
+    <RootNamespace>XLV</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>XLV</Product>
+    <Company>Roshan.io</Company>
+    <Copyright>Copyright (c) 2026 Roshan.io</Copyright>
+    <Description>A dark, minimal Windows front-end for scrcpy and adb.</Description>
+    <ApplicationIcon>Assets\xlv.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- dotnet publish with PublishSingleFile makes ONE self-contained XLV.exe: no .NET install, no extra files -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\xlv.ico" />
+  </ItemGroup>
+
+  <!-- scrcpy + adb are embedded: scripts/fetch-tools.ps1 creates tools\scrcpy-bundle.zip -->
+  <ItemGroup Condition="Exists('..\..\tools\scrcpy-bundle.zip')">
+    <EmbeddedResource Include="..\..\tools\scrcpy-bundle.zip" LogicalName="scrcpy-bundle.zip" />
+  </ItemGroup>
+
+</Project>
