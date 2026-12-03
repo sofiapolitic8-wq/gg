@@ -38,7 +38,7 @@ jobs:
           "{0:N1} MB" -f ($exe.Length / 1MB)
           if ($exe.Length -lt 20MB) { throw 'XLV.exe is too small: the scrcpy bundle was not embedded.' }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: XLV
           path: publish/XLV.exe
